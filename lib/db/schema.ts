@@ -53,6 +53,8 @@ export const cartItems = pgTable("cart_items", {
 export const confirmations = pgTable("confirmations", {
   id: text("id").primaryKey(),
   userId: integer("user_id").notNull().references(() => users.id),
+  restaurantId: text("restaurant_id").notNull().references(() => restaurants.id),
+  etaMinutes: integer("eta_minutes").notNull(),
   items: jsonb("items").notNull(), // frozen cart snapshot
   total: integer("total").notNull(),
   expiresAt: timestamp("expires_at").notNull(),
