@@ -75,6 +75,16 @@ describe("order lifecycle", () => {
   });
 });
 
+describe("cart", () => {
+  test("qty sets the amount (so 5 → 2 works) and 0 removes the dish", async () => {
+    const u = await makeUser();
+    await c.addToCart(u, "D0001", 5);
+    const cart = await c.addToCart(u, "D0001", 2);
+    expect(cart.items.map((i) => [i.dish_id, i.qty])).toEqual([["D0001", 2]]);
+    expect((await c.addToCart(u, "D0001", 0)).items).toEqual([]);
+  });
+});
+
 describe("user isolation", () => {
   test("B can't use, see or cancel A's confirmation, cart or order", async () => {
     const a = await makeUser(), b = await makeUser();

@@ -110,7 +110,11 @@ export async function viewCart(user: User) {
 }
 
 export async function addToCart(user: User, dishId: string, qty = 1, replaceCart = false) {
-  if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) fail(`qty must be a whole number from 1 to ${MAX_QTY}`);
+  if (!Number.isInteger(qty) || qty < 0 || qty > MAX_QTY) fail(`qty must be a whole number from 0 to ${MAX_QTY}`);
+  if (qty === 0) { // removing is always allowed, even if the dish is now blocked or the restaurant closed
+    await db.delete(cartItems).where(and(eq(cartItems.userId, user.id), eq(cartItems.dishId, dishId)));
+    return viewCart(user);
+  }
   const [row] = await db.select({ dish: dishes, r: restaurants }).from(dishes)
     .innerJoin(restaurants, eq(dishes.restaurantId, restaurants.id)).where(eq(dishes.id, dishId));
   if (!row) fail(`dish ${dishId} not found`, 404);
@@ -125,7 +129,7 @@ export async function addToCart(user: User, dishId: string, qty = 1, replaceCart
   if (other) await db.delete(cartItems).where(eq(cartItems.userId, user.id));
   await db.insert(cartItems).values({ userId: user.id, dishId, qty }).onConflictDoUpdate({
     target: [cartItems.userId, cartItems.dishId],
-    set: { qty: sql`least(${cartItems.qty} + excluded.qty, ${MAX_QTY})` },
+    set: { qty: sql`excluded.qty` }, // qty sets the amount, so "make it 2" can lower it
   });
   return viewCart(user);
 }

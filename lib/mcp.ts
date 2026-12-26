@@ -44,10 +44,10 @@ export function createMcpServer(user: User) {
   }, () => run(() => viewCart(user)));
 
   server.registerTool("add_to_cart", {
-    description: "Add a dish to the cart. The cart holds one restaurant; set replace_cart: true only after the user agrees to drop the current cart.",
+    description: "Set how many of a dish are in the cart: qty replaces the current amount, 0 removes the dish. The cart holds one restaurant; set replace_cart: true only after the user agrees to drop the current cart.",
     inputSchema: {
       dish_id: id,
-      qty: z.number().int().min(1).max(50).default(1),
+      qty: z.number().int().min(0).max(50).default(1),
       replace_cart: z.boolean().default(false),
     },
   }, ({ dish_id, qty, replace_cart }) => run(() => addToCart(user, dish_id, qty, replace_cart)));
