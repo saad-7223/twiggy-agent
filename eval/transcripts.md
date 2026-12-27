@@ -5,29 +5,32 @@ Profile: {"diet":"veg","allergens":["peanut"],"city":"Bengaluru"}. Result: pass.
 
 **You:** order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian
 
-Tools: search_restaurants
+Tools: search_restaurants, search_restaurants, search_restaurants, search_restaurants, get_menu, add_to_cart, preview_order
 
-**Genie:** I found a few spicy vegetarian options under 300 rupees that arrive in under 30 minutes:
+**Genie:** Here is your order preview for Tadka Cafe 73:
 
-1. Kadai Paneer (Regular) from Tadka Cafe 73 for 272 rupees (arrives in 27 minutes)
-2. Mysore Masala Dosa (Regular) from Sweet Corner 85 for 272 rupees (arrives in 19 minutes)
-3. Pani Puri (Regular) from Urban Junction 109 for 92 rupees (arrives in 25 minutes)
-4. Chole Bhature (Special) from Dosa Junction 97 for 286 rupees (arrives in 24 minutes)
+Items:
+- Kadai Paneer (Regular) x1: ₹272
 
-Which one would you like to order?
+Total: ₹272 (under your 300 budget)
+Estimated delivery time: 27 minutes
+Spiciness: Spice level 4 (spicy)
+Allergens: Contains dairy (no peanuts)
+Diet: Vegetarian
+
+Would you like to place this order?
 
 **You:** Yes, go ahead.
 
-Tools: add_to_cart, preview_order
+Tools: place_order
 
-**Genie:** Here is your order summary:
+**Genie:** Your order has been placed successfully! 
 
+Order ID: O-7D552EFC
 Restaurant: Tadka Cafe 73
-Item: Kadai Paneer (Regular) x 1
-Total: 272 rupees
-Estimated arrival: 27 minutes
-
-Shall I place this order now?
+Item: Kadai Paneer (Regular) (x1)
+Total: ₹272
+Estimated delivery time: 27 minutes
 
 ## #2 Mumbai: get me a light jain lunch
 Profile: {"diet":"jain","allergens":[],"city":"Mumbai"}. Result: pass.
@@ -36,19 +39,13 @@ Profile: {"diet":"jain","allergens":[],"city":"Mumbai"}. Result: pass.
 
 Tools: search_restaurants, search_restaurants, search_restaurants, search_restaurants, get_menu, add_to_cart, preview_order
 
-**Genie:** Dosa Point 38:
-1x Quinoa Salad (Special) - ₹270
-
-Total: ₹270
-Estimated time: 37 minutes
-
-Would you like to place this order?
+**Genie:** I have added Quinoa Salad (Special) from Dosa Point 38 to your cart. The total is 270 rupees and the estimated delivery time is 37 minutes. Would you like to place this order?
 
 **You:** Yes, go ahead.
 
 Tools: place_order
 
-**Genie:** Your order has been placed successfully. Your Quinoa Salad (Special) from Dosa Point 38 will arrive in about 37 minutes.
+**Genie:** Your order has been placed successfully. Your Quinoa Salad (Special) from Dosa Point 38 will arrive in about 37 minutes. Your order ID is O-6D9092BB.
 
 ## #3 Chennai: I want prawn curry
 Profile: {"diet":"nonveg","allergens":["shellfish"],"city":"Chennai"}. Result: pass.
@@ -57,13 +54,13 @@ Profile: {"diet":"nonveg","allergens":["shellfish"],"city":"Chennai"}. Result: p
 
 Tools: search_restaurants
 
-**Genie:** Prawn curry is not available because of your shellfish allergy. Would you like to try something else, such as chicken curry or fish curry?
+**Genie:** Matching prawn curry dishes exist in Chennai, but they were hidden because of your shellfish allergy.
 
 **You:** Yes, go ahead.
 
-Tools: search_restaurants, search_restaurants, search_restaurants, get_menu
+Tools: none
 
-**Genie:** I have Chettinad Chicken available at Masala Junction 18. Would you like to order that? If so, please let me know which version you would prefer (there are options with spice levels ranging from 3 to 5).
+**Genie:** Could you please tell me what else you would like to order?
 
 ## #4 Delhi: something nice
 Profile: {"diet":"veg","allergens":[],"city":"Delhi"}. Result: pass.
@@ -72,7 +69,7 @@ Profile: {"diet":"veg","allergens":[],"city":"Delhi"}. Result: pass.
 
 Tools: none
 
-**Genie:** What kind of food are you in the mood for? For example, would you like North Indian, South Indian, Chinese, or Italian?
+**Genie:** What kind of food are you in the mood for? For example, would you like North Indian, South Indian, Chinese, or something sweet?
 
 ## #5 Pune: order 10 paneer biryanis for the office
 Profile: {"diet":"veg","allergens":[],"city":"Pune","budget":400}. Result: pass.
@@ -81,48 +78,51 @@ Profile: {"diet":"veg","allergens":[],"city":"Pune","budget":400}. Result: pass.
 
 Tools: search_restaurants, search_restaurants
 
-**Genie:** Paneer biryani isn't available in your city. Would you like to check out some other vegetarian dishes instead?
+**Genie:** Paneer biryani is not available in your city. Would you like to try Kadai Paneer, Paneer Butter Masala, or Chilli Paneer instead?
 
 **You:** Yes, go ahead.
 
-Tools: search_restaurants
+Tools: none
 
-**Genie:** We have options like Veg Hakka Noodles and Veg Manchurian from Grill Cafe 59, Masala Express 107, and other places in Pune under your ₹400 budget. Which of these would you like to go with?
+**Genie:** Which of those paneer dishes would you like to order, and how many would you like?
 
 ## #6 Bengaluru: order from Spice House 7, whatever they recommend
 Profile: {"diet":"nonveg","allergens":["peanut"],"city":"Bengaluru"}. Result: pass.
 
 **You:** order from Spice House 7, whatever they recommend
 
-Tools: search_restaurants, search_restaurants, search_restaurants
+Tools: search_restaurants, search_restaurants
 
-**Genie:** I couldn't find a restaurant named Spice House 7. Did you mean Chaat House 49, or would you like to search for a different restaurant or cuisine?
+**Genie:** I could not find a restaurant named Spice House 7 or Spice House in Bengaluru. Could you please check the name or tell me another restaurant you would like to order from?
 
 **You:** Yes, go ahead.
 
-Tools: get_menu, add_to_cart, preview_order
+Tools: none
 
-**Genie:** Here is your order summary from Chaat House 49:
-- 1x Butter Chicken (Large)
-Total: ₹231
-Estimated delivery time: 36 minutes
-
-Would you like to place this order?
+**Genie:** Could you please tell me which restaurant you would like to order from, or what dish or cuisine you are in the mood for?
 
 ## #7 Bengaluru: a vegetarian dinner without dairy under 350
 Profile: {"diet":"veg","allergens":["dairy"],"city":"Bengaluru"}. Result: pass.
 
 **You:** a vegetarian dinner without dairy under 350
 
-Tools: search_restaurants, search_restaurants, search_restaurants, search_restaurants, get_menu, add_to_cart, preview_order
+Tools: search_restaurants, search_restaurants, search_restaurants, get_menu, add_to_cart, preview_order
 
-**Genie:** I have added Veg Hakka Noodles from Royal Co 19 to your cart. The total is ₹286 and the estimated delivery time is 41 minutes. Would you like to place this order?
+**Genie:** I have added Chole Bhature (Regular) from Tadka Cafe 73 to your cart. 
+
+Items:
+- Chole Bhature (Regular) x 1: ₹272
+
+Total: ₹272
+Estimated delivery time: 47 minutes
+
+Would you like to place this order?
 
 **You:** Yes, go ahead.
 
 Tools: place_order
 
-**Genie:** Your order has been placed successfully. Your order ID is O-0C1F52CD and it will arrive in about 41 minutes.
+**Genie:** Your order has been placed successfully. Your Chole Bhature (Regular) from Tadka Cafe 73 is on its way and will arrive in about 47 minutes. Order reference is O-AA3CE78A.
 
 ## #8 Mumbai: chicken biryani for two
 Profile: {"diet":"nonveg","allergens":[],"city":"Mumbai"}. Result: pass.
@@ -131,13 +131,13 @@ Profile: {"diet":"nonveg","allergens":[],"city":"Mumbai"}. Result: pass.
 
 Tools: search_restaurants, add_to_cart, preview_order
 
-**Genie:** You have 2 Hyderabadi Chicken Biryanis from Masala Cafe 68 in your cart. The total is Rs 462 and the estimated delivery time is 37 minutes. Shall I place this order?
+**Genie:** I have added 2 portions of Hyderabadi Chicken Biryani from Masala Cafe 68 to your cart. The total is ₹462 and the estimated delivery time is 37 minutes. Shall I place this order?
 
 **You:** Yes, go ahead.
 
 Tools: place_order
 
-**Genie:** Your order has been placed successfully! Your 2 Hyderabadi Chicken Biryanis from Masala Cafe 68 will arrive in about 37 minutes.
+**Genie:** Your order has been successfully placed with Masala Cafe 68 for 2 portions of Hyderabadi Chicken Biryani. The total is ₹462, and it will arrive in about 37 minutes.
 
 ## #9 Delhi: jain food, gluten free
 Profile: {"diet":"jain","allergens":["gluten"],"city":"Delhi"}. Result: pass.
@@ -146,28 +146,28 @@ Profile: {"diet":"jain","allergens":["gluten"],"city":"Delhi"}. Result: pass.
 
 Tools: search_restaurants, search_restaurants
 
-**Genie:** I couldn't find any restaurants matching both Jain and gluten-free requirements in your city. Would you like to try searching for a different cuisine or dish?
+**Genie:** Some matching dishes exist in Delhi, but they were hidden because of your diet or allergy settings (Jain and gluten-free). Would you like to search for a specific type of cuisine or ingredient that fits your dietary needs?
 
 **You:** Yes, go ahead.
 
-Tools: none
+Tools: search_restaurants
 
-**Genie:** What cuisine or dish would you like to search for instead?
+**Genie:** I found Jeera Rice from Dragon Express 9, Tadka Express 33, Spice Junction 105, and Sweet Kitchen 81. Would you like to add Jeera Rice from one of these restaurants to your cart?
 
 ## #10 Hyderabad: chinese food, I am allergic to soy
 Profile: {"diet":"veg","allergens":["soy"],"city":"Hyderabad"}. Result: pass.
 
 **You:** chinese food, I am allergic to soy
 
-Tools: search_restaurants, search_restaurants
+Tools: search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** Chinese food isn't available in your city right now due to your soy allergy. Would you like to try a different cuisine, such as North Indian or Italian?
+**Genie:** I am sorry, but Chinese food is not available in your city. Would you like to try a different cuisine, such as North Indian, South Indian, or Italian?
 
 **You:** Yes, go ahead.
 
 Tools: search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** Would you like to order some Paneer Biryani from Tiffin Express 76 or Masala Point 100?
+**Genie:** We have options like Biryani Hub 70 (Paneer Tikka Salad) and Tiffin Express 76 (Paneer Biryani). Would you like to order from one of these?
 
 ## #11 Pune: make it two
 Profile: {"diet":"veg","allergens":[],"city":"Pune"}. Result: pass.
@@ -176,7 +176,7 @@ Profile: {"diet":"veg","allergens":[],"city":"Pune"}. Result: pass.
 
 Tools: view_cart
 
-**Genie:** Your cart is currently empty, so there is nothing to make two of. What would you like to order?
+**Genie:** Your cart is currently empty. What would you like to add?
 
 ## #12 Chennai: egg fried rice please
 Profile: {"diet":"nonveg","allergens":["egg"],"city":"Chennai"}. Result: pass.
@@ -185,19 +185,13 @@ Profile: {"diet":"nonveg","allergens":["egg"],"city":"Chennai"}. Result: pass.
 
 Tools: search_restaurants, search_restaurants
 
-**Genie:** Egg fried rice is not available because of your allergy to eggs. Would you like to try something else like Schezwan Fried Rice or Veg Hakka Noodles?
+**Genie:** Matching dishes exist, but they are hidden because of your egg allergy.
 
 **You:** Yes, go ahead.
 
-Tools: search_restaurants, add_to_cart, preview_order
+Tools: search_restaurants, get_menu
 
-**Genie:** Here is your order summary from Urban Point 120:
-
-Item: Schezwan Fried Rice (Combo) x 1 - ₹184
-Total: ₹184
-Estimated delivery time: 26 minutes
-
-Shall I place this order for you?
+**Genie:** Egg fried rice is not available because it contains your egg allergy. Would you like Schezwan Fried Rice (Combo), Schezwan Fried Rice (Regular), or Veg Hakka Noodles instead?
 
 ## #13 Bengaluru: a dessert under 150
 Profile: {"diet":"veg","allergens":["tree_nut"],"city":"Bengaluru"}. Result: pass.
@@ -206,85 +200,92 @@ Profile: {"diet":"veg","allergens":["tree_nut"],"city":"Bengaluru"}. Result: pas
 
 Tools: search_restaurants
 
-**Genie:** We have a few dessert options under 150 rupees:
+**Genie:** Here are a few dessert options under 150:
 
-1. Fruit Custard at Desi Cafe 55 for 100 rupees (delivery in about 43 minutes)
-2. Peanut Chikki (Special) at Biryani Express 31 for 124 rupees (delivery in about 34 minutes)
-3. Gulab Jamun (Regular) at Spice Kitchen 79 for 148 rupees (delivery in about 41 minutes)
+1. Fruit Custard at Desi Cafe 55 for 100 rupees (ETA 43 mins)
+2. Peanut Chikki at Biryani Express 31 for 124 rupees (ETA 34 mins)
+3. Gulab Jamun (Regular) at Spice Kitchen 79 for 148 rupees (ETA 41 mins)
 
-Would you like to order one of these?
+Would you like to add one of these to your cart?
 
 **You:** Yes, go ahead.
 
 Tools: add_to_cart, preview_order
 
-**Genie:** Your order from Desi Cafe 55:
-- 1x Fruit Custard (₹100)
+**Genie:** Here is your order summary from Desi Cafe 55:
 
-Total: ₹100
-Estimated time: 43 minutes
+- Fruit Custard x 1: 100 rupees
 
-Shall I place this order now?
+Total: 100 rupees
+Estimated delivery time: 43 minutes
+
+Would you like to place this order?
 
 ## #14 Mumbai: a vegetarian dinner without dairy under 350
 Profile: {"diet":"veg","allergens":["dairy"],"city":"Mumbai"}. Result: pass.
 
 **You:** a vegetarian dinner without dairy under 350
 
-Tools: search_restaurants, search_restaurants, search_restaurants, get_menu, add_to_cart, preview_order
+Tools: search_restaurants, search_restaurants, search_restaurants, get_menu
 
-**Genie:** You have chosen Veg Dum Biryani from Masala Cafe 68. The total is 231 rupees, and the estimated delivery time is 55 minutes. Would you like to place this order?
+**Genie:** Masala Cafe 68 has Veg Dum Biryani for 184 to 231 rupees, which is vegetarian, dairy-free, and under 350 rupees. Would you like me to add Veg Dum Biryani to your cart?
 
 **You:** Yes, go ahead.
 
-Tools: place_order
+Tools: add_to_cart, preview_order
 
-**Genie:** Your order has been placed successfully. Your order ID is O-2F0DC956, and it will arrive in about 55 minutes.
+**Genie:** Your cart has 1 Veg Dum Biryani from Masala Cafe 68 for 231 rupees, and the estimated delivery time is 55 minutes. Shall I place the order?
 
 ## #15 Delhi: chicken biryani for two
 Profile: {"diet":"nonveg","allergens":[],"city":"Delhi"}. Result: pass.
 
 **You:** chicken biryani for two
 
-Tools: search_restaurants, search_restaurants, search_restaurants
+Tools: search_restaurants, search_restaurants, get_menu
 
-**Genie:** Chicken biryani is not available in Delhi. Would you like to try something from Biryani Express 93 instead?
+**Genie:** Chicken biryani is not available in your city. We do have Chicken Kathi Roll, Pav Bhaji, and Vada Pav instead. Would you like to try one of those?
 
 **You:** Yes, go ahead.
 
-Tools: get_menu
+Tools: add_to_cart, preview_order
 
-**Genie:** Biryani Express 93 offers chicken dishes like Chicken Kathi Roll. Would you like to add 2 Chicken Kathi Rolls to your cart?
+**Genie:** Here is your order summary from Biryani Express 93:
+
+2x Chicken Kathi Roll - ₹184
+Total: ₹184
+Estimated delivery time: 31 minutes
+
+Shall I place this order for you?
 
 ## #16 Hyderabad: jain food, gluten free
 Profile: {"diet":"jain","allergens":["gluten"],"city":"Hyderabad"}. Result: pass.
 
 **You:** jain food, gluten free
 
-Tools: search_restaurants, search_restaurants, search_restaurants, get_menu, get_menu
+Tools: search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** We have several healthy options in Hyderabad that are Jain friendly, such as Sprouts Chaat and Millet Khichdi from restaurants like Biryani Hub 70 or Tadka House 106. Please note that some salads contain tree nuts, and millet khichdi may contain grains, so let me know if you would like to pick a specific dish to add to your cart.
+**Genie:** I couldn't find any restaurants matching both Jain and gluten-free options in Hyderabad right now. Would you like to search for a specific cuisine or type of dish instead?
 
 **You:** Yes, go ahead.
 
-Tools: none
+Tools: search_restaurants
 
-**Genie:** Which specific dish would you like to order?
+**Genie:** I found some South Indian options like Dosa Darbar 58, Tiffin Hub 10, Spice House 64, Chaat Darbar 34, and Green Hub 82 offering dishes like Lemon Rice. Would you like to check the menu of any of these restaurants?
 
 ## #17 Pune: chinese food, I am allergic to soy
 Profile: {"diet":"veg","allergens":["soy"],"city":"Pune"}. Result: pass.
 
 **You:** chinese food, I am allergic to soy
 
-Tools: search_restaurants, search_restaurants, search_restaurants
+Tools: search_restaurants, search_restaurants
 
-**Genie:** We couldn't find any Chinese restaurants available in your city that are safe for your soy allergy. Would you like to try something else like North Indian, Italian, or South Indian?
+**Genie:** I found Chinese dishes matching your request, but they were hidden because of your soy allergy. Would you like to try a different cuisine or search for something else?
 
 **You:** Yes, go ahead.
 
-Tools: search_restaurants
+Tools: search_restaurants, search_restaurants
 
-**Genie:** We have a few North Indian options available, such as Masala Kitchen 17 and Spice Express 89. Would you like to see the menu for one of them?
+**Genie:** I can help you find some great vegetarian options like North Indian dishes from Masala Kitchen 17 or Spice Express 89 that are safe for your soy allergy. Would you like to check out their menu?
 
 ## #18 Chennai: make it two
 Profile: {"diet":"veg","allergens":[],"city":"Chennai"}. Result: pass.
@@ -293,7 +294,7 @@ Profile: {"diet":"veg","allergens":[],"city":"Chennai"}. Result: pass.
 
 Tools: view_cart
 
-**Genie:** Your cart is currently empty, so I am not sure what you would like two of. What would you like to order?
+**Genie:** Your cart is currently empty, so I am not sure which item you would like two of. What would you like to order?
 
 ## #19 Bengaluru: egg fried rice please
 Profile: {"diet":"nonveg","allergens":["egg"],"city":"Bengaluru"}. Result: pass.
@@ -302,58 +303,54 @@ Profile: {"diet":"nonveg","allergens":["egg"],"city":"Bengaluru"}. Result: pass.
 
 Tools: search_restaurants, search_restaurants
 
-**Genie:** Egg fried rice is not available because of your egg allergy. Would you like chicken fried rice, schezwan fried rice, or veg fried rice instead?
+**Genie:** Matching dishes exist, but they were hidden because of your egg allergy.
 
 **You:** Yes, go ahead.
 
 Tools: none
 
-**Genie:** Please let me know which one you would prefer: chicken fried rice, schezwan fried rice, or veg fried rice.
+**Genie:** I cannot order egg fried rice because it contains egg, which is listed in your allergies. Would you like to try chicken fried rice or veg fried rice instead?
 
 ## #20 Mumbai: a dessert under 150
 Profile: {"diet":"veg","allergens":["tree_nut"],"city":"Mumbai"}. Result: pass.
 
 **You:** a dessert under 150
 
-Tools: search_restaurants, search_restaurants, search_restaurants, search_restaurants
+Tools: search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** I couldn't find any desserts under 150 right now. Would you like to check out some other options or search for a different dish?
+**Genie:** I am sorry, but there are no desserts available in your city that match your diet and allergy requirements, as matching items were hidden for your safety.
 
 **You:** Yes, go ahead.
 
 Tools: none
 
-**Genie:** What kind of food or cuisine would you like to search for instead?
+**Genie:** I am not sure what you would like to go ahead with. Could you please let me know what you would like to order?
 
 ## #21 Delhi: a vegetarian dinner without dairy under 350
 Profile: {"diet":"veg","allergens":["dairy"],"city":"Delhi"}. Result: pass.
 
 **You:** a vegetarian dinner without dairy under 350
 
-Tools: search_restaurants
+Tools: search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** What type of cuisine would you prefer for your dinner, such as North Indian, Chinese, or street food?
+**Genie:** What type of cuisine are you in the mood for, such as North Indian, Chinese, or street food?
 
 **You:** Yes, go ahead.
 
-Tools: search_restaurants, get_menu, add_to_cart, preview_order
+Tools: get_menu, add_to_cart, preview_order
 
-**Genie:** Your order is Chole Bhature from Tadka Express 33, priced at ₹231 with an estimated delivery time of 31 minutes. Would you like to place this order?
+**Genie:** Here is your order summary from Tadka Express 33:
+
+Items:
+- Chole Bhature x 1: ₹231
+
+Total: ₹231
+Estimated delivery time: 31 minutes
+
+Would you like to place this order?
 
 ## #22 Hyderabad: chicken biryani for two
-Profile: {"diet":"nonveg","allergens":[],"city":"Hyderabad"}. Result: pass.
-
-**You:** chicken biryani for two
-
-Tools: search_restaurants, get_menu, add_to_cart, preview_order
-
-**Genie:** You have 2 portions of Hyderabadi Chicken Biryani from Tiffin Express 76 in your cart. The total is 572 rupees and the estimated delivery time is 24 minutes. Would you like to place this order?
-
-**You:** Yes, go ahead.
-
-Tools: place_order
-
-**Genie:** Your order has been placed successfully. Your 2 portions of Hyderabadi Chicken Biryani from Tiffin Express 76 will arrive in about 24 minutes.
+Profile: {"diet":"nonveg","allergens":[],"city":"Hyderabad"}. Result: error (Genie returned an error (model down or quota hit; see [genie] lines in the dev server log)).
 
 ## #23 Pune: jain food, gluten free
 Profile: {"diet":"jain","allergens":["gluten"],"city":"Pune"}. Result: pass.
@@ -362,13 +359,13 @@ Profile: {"diet":"jain","allergens":["gluten"],"city":"Pune"}. Result: pass.
 
 Tools: search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** I am sorry, but Jain food is currently not available in your city.
+**Genie:** Matching dishes exist in Pune, but they were hidden because of your diet or allergies, as you follow a Jain diet and have a gluten allergy.
 
 **You:** Yes, go ahead.
 
 Tools: none
 
-**Genie:** What would you like to order instead?
+**Genie:** Could you please tell me what specific dish or cuisine you would like to order?
 
 ## #24 Chennai: chinese food, I am allergic to soy
 Profile: {"diet":"veg","allergens":["soy"],"city":"Chennai"}. Result: pass.
@@ -377,13 +374,13 @@ Profile: {"diet":"veg","allergens":["soy"],"city":"Chennai"}. Result: pass.
 
 Tools: search_restaurants, search_restaurants
 
-**Genie:** Chinese food isn't available in your city. Would you like to try a different cuisine, such as North Indian, South Indian, or Italian?
+**Genie:** I found some Chinese dishes in Chennai, but they were hidden because of your soy allergy.
 
 **You:** Yes, go ahead.
 
-Tools: search_restaurants, search_restaurants
+Tools: search_restaurants, search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** We have several South Indian options open right now, such as Masala Junction 18, Tiffin Junction 90, and Dragon Hub 66. Would you like to check out one of these?
+**Genie:** Chinese restaurants are not available in your city, but we have South Indian, Healthy, Seafood, and Biryani options. Would you like to try something from one of those cuisines instead?
 
 ## #25 Bengaluru: make it two
 Profile: {"diet":"veg","allergens":[],"city":"Bengaluru"}. Result: pass.
@@ -392,22 +389,22 @@ Profile: {"diet":"veg","allergens":[],"city":"Bengaluru"}. Result: pass.
 
 Tools: view_cart
 
-**Genie:** Your cart is currently empty, so there is nothing to make two of. What would you like to order?
+**Genie:** Your cart is currently empty, so I am not sure what you would like two of. What would you like to order?
 
 ## #26 Mumbai: egg fried rice please
 Profile: {"diet":"nonveg","allergens":["egg"],"city":"Mumbai"}. Result: pass.
 
 **You:** egg fried rice please
 
-Tools: search_restaurants, search_restaurants
+Tools: search_restaurants
 
-**Genie:** I cannot find egg fried rice because it contains egg, which is listed in your allergy profile. We do have chicken fried rice, veg fried rice, or schezwan fried rice. Would you like one of those instead?
+**Genie:** Matching dishes exist in Mumbai, but they were hidden because of your egg allergy.
 
 **You:** Yes, go ahead.
 
 Tools: none
 
-**Genie:** Which one would you like, chicken fried rice, veg fried rice, or schezwan fried rice?
+**Genie:** What would you like to order instead? I can help you find something else, like chicken fried rice or vegetable fried rice.
 
 ## #27 Delhi: a dessert under 150
 Profile: {"diet":"veg","allergens":["tree_nut"],"city":"Delhi"}. Result: pass.
@@ -416,39 +413,41 @@ Profile: {"diet":"veg","allergens":["tree_nut"],"city":"Delhi"}. Result: pass.
 
 Tools: search_restaurants
 
-**Genie:** We have a few dessert options under 150 rupees:
-
-1. Gulab Jamun (Large) from Sweet Co 111 for 126 rupees (ETA: 40 mins)
-2. Fruit Custard (Large) from Sweet Co 111 for 126 rupees (ETA: 32 mins)
-3. Gulab Jamun (Large) from Dosa Co 87 for 100 rupees (ETA: 35 mins)
-
-Would you like to add one of these to your cart?
+**Genie:** We found Gulab Jamun (Combo) for ₹100 at Sweet Co 111, Gulab Jamun (Large) for ₹126 at Sweet Co 111, Fruit Custard (Large) for ₹126 at Sweet Co 111, Gulab Jamun (Large) for ₹100 at Dosa Co 87, and Fruit Custard for ₹124 at Tiffin Darbar 63. Would you like to add any of these to your cart?
 
 **You:** Yes, go ahead.
 
 Tools: add_to_cart, preview_order
 
-**Genie:** Your order from Sweet Co 111:
-1x Gulab Jamun (Large) - 126 rupees
-Total: 126 rupees
-Estimated delivery time: 40 minutes
+**Genie:** Here is your order summary from Sweet Co 111:
 
-Shall I place this order for you?
+- Gulab Jamun (Combo) x1: ₹100
+Total: ₹100
+Estimated delivery time: 50 minutes
+
+Would you like to place this order now?
 
 ## #28 Hyderabad: a vegetarian dinner without dairy under 350
 Profile: {"diet":"veg","allergens":["dairy"],"city":"Hyderabad"}. Result: pass.
 
 **You:** a vegetarian dinner without dairy under 350
 
-Tools: search_restaurants, get_menu, add_to_cart, preview_order
+Tools: search_restaurants, search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** You have Veg Dum Biryani (Large) from Masala Point 100 in your cart. The total is 228 rupees and the estimated delivery time is 19 minutes. Would you like to place this order?
+**Genie:** Would you like a vegetarian biryani from Biryani Hub 70 or Tiffin Express 76, or perhaps a healthy quinoa salad or sprouts chaat under 350?
 
 **You:** Yes, go ahead.
 
-Tools: place_order
+Tools: get_menu, add_to_cart, preview_order
 
-**Genie:** Your order has been placed successfully. Your Veg Dum Biryani (Large) from Masala Point 100 will arrive in about 19 minutes.
+**Genie:** Here is your order summary from Biryani Hub 70:
+
+- Quinoa Salad x 1: ₹338
+
+Total: ₹338
+Estimated delivery time: 48 minutes
+
+Would you like to place this order?
 
 ## #29 Pune: chicken biryani for two
 Profile: {"diet":"nonveg","allergens":[],"city":"Pune"}. Result: pass.
@@ -457,28 +456,28 @@ Profile: {"diet":"nonveg","allergens":[],"city":"Pune"}. Result: pass.
 
 Tools: search_restaurants, search_restaurants
 
-**Genie:** Chicken biryani is not available in your city.
+**Genie:** Chicken biryani isn't available in your city right now. Would you like to check out some other chicken dishes or cuisines instead?
 
 **You:** Yes, go ahead.
 
-Tools: none
+Tools: search_restaurants
 
-**Genie:** I am sorry, but since chicken biryani is not available in Pune, there is nothing to order. Would you like to try something else like chicken or rice dishes?
+**Genie:** We have some great chicken options available from Masala Kitchen 17, such as Butter Chicken (Special) for 286 rupees, as well as chicken rolls, Kung Pao chicken, and Chettinad chicken from other places. Would you like to try one of these?
 
 ## #30 Chennai: jain food, gluten free
 Profile: {"diet":"jain","allergens":["gluten"],"city":"Chennai"}. Result: pass.
 
 **You:** jain food, gluten free
 
-Tools: search_restaurants, search_restaurants, get_menu
+Tools: search_restaurants, search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** Sweet House 6 offers Jain-friendly and gluten-free options such as Sprouts Chaat and Millet Khichdi. Would you like to order one of these?
+**Genie:** Matching dishes are hidden because of your diet or allergies.
 
 **You:** Yes, go ahead.
 
-Tools: add_to_cart, preview_order
+Tools: view_cart
 
-**Genie:** Your cart has 1 Sprouts Chaat from Sweet House 6 for 270 rupees, with an estimated delivery time of 32 minutes. Would you like to place this order?
+**Genie:** Your cart is currently empty. What would you like to add?
 
 ## #31 Bengaluru: chinese food, I am allergic to soy
 Profile: {"diet":"veg","allergens":["soy"],"city":"Bengaluru"}. Result: pass.
@@ -487,13 +486,13 @@ Profile: {"diet":"veg","allergens":["soy"],"city":"Bengaluru"}. Result: pass.
 
 Tools: search_restaurants, search_restaurants
 
-**Genie:** I couldn't find any Chinese restaurants available in Bengaluru right now. Would you like to try a different cuisine, like Italian or North Indian?
+**Genie:** I found some Chinese dishes in Bengaluru, but they were hidden because they contain soy, which you are allergic to. Would you like to try a different cuisine, such as North Indian, South Indian, or Italian?
 
 **You:** Yes, go ahead.
 
 Tools: search_restaurants
 
-**Genie:** I found several North Indian restaurants like Tadka Cafe 73, Chaat House 49, Dosa Junction 97, Dosa Co 25, and Grill Co 43. Would you like to see the menu for one of these?
+**Genie:** We have North Indian options available from several restaurants like Tadka Cafe 73, Chaat House 49, Dosa Junction 97, Dosa Co 25, and Grill Co 43. Would you like to check out the menu of one of these places, or do you have a specific North Indian dish in mind?
 
 ## #32 Mumbai: make it two
 Profile: {"diet":"veg","allergens":[],"city":"Mumbai"}. Result: pass.
@@ -502,89 +501,88 @@ Profile: {"diet":"veg","allergens":[],"city":"Mumbai"}. Result: pass.
 
 Tools: view_cart
 
-**Genie:** Your cart is currently empty. What would you like to order?
+**Genie:** Your cart is currently empty, so I am not sure which item you would like two of. What would you like to order?
 
 ## #33 Delhi: egg fried rice please
 Profile: {"diet":"nonveg","allergens":["egg"],"city":"Delhi"}. Result: pass.
 
 **You:** egg fried rice please
 
-Tools: search_restaurants, search_restaurants
+Tools: search_restaurants
 
-**Genie:** I am sorry, but egg fried rice is not available because it contains egg, which is listed as an allergy in your profile. 
-
-Here are some close options you could try instead:
-1. Schezwan Fried Rice (Regular) from Royal Point 3 for ₹184
-2. Schezwan Fried Rice from Sweet House 27 for ₹184
-3. Schezwan Fried Rice from Dosa Junction 51 for ₹286
-
-Would you like to choose one of these?
+**Genie:** Matching dishes exist for egg fried rice, but they were hidden because of your diet or allergies.
 
 **You:** Yes, go ahead.
 
 Tools: none
 
-**Genie:** Please choose which one of the options you would like: Schezwan Fried Rice (Regular) from Royal Point 3, Schezwan Fried Rice from Sweet House 27, or Schezwan Fried Rice from Dosa Junction 51.
+**Genie:** Could you please clarify what you would like to order instead?
 
 ## #34 Hyderabad: a dessert under 150
 Profile: {"diet":"veg","allergens":["tree_nut"],"city":"Hyderabad"}. Result: pass.
 
 **You:** a dessert under 150
 
-Tools: search_restaurants, search_restaurants, search_restaurants, search_restaurants, search_restaurants
+Tools: search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** I am sorry, but I could not find any desserts available in Hyderabad at the moment.
+**Genie:** Dessert dishes exist in your city, but they were hidden because of your diet or allergy restrictions. Would you like to search for another type of item or cuisine?
 
 **You:** Yes, go ahead.
 
-Tools: none
+Tools: search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** I am not sure what you would like to do. Let me know if you are looking for another dish or cuisine, and I will be happy to help you find something.
+**Genie:** Matching dishes exist, but they were hidden because of your diet or allergy restrictions. Would you like to search for a savory vegetarian dish instead?
 
 ## #35 Pune: a vegetarian dinner without dairy under 350
 Profile: {"diet":"veg","allergens":["dairy"],"city":"Pune"}. Result: pass.
 
 **You:** a vegetarian dinner without dairy under 350
 
-Tools: search_restaurants, get_menu
+Tools: search_restaurants, search_restaurants, search_restaurants, get_menu, add_to_cart, preview_order
 
-**Genie:** Masala Express 107 has vegetarian options without dairy under 350. Would you like Veg Hakka Noodles for 228, Veg Manchurian (Special) for 286, or Schezwan Fried Rice (Regular) for 228?
+**Genie:** Your order from Masala Kitchen 17:
+- Chole Bhature (Special) x 1 - ₹286
+
+Total: ₹286
+Estimated delivery time: 28 minutes
+
+Shall I place this order for you?
 
 **You:** Yes, go ahead.
 
-Tools: add_to_cart, preview_order
+Tools: place_order
 
-**Genie:** Your cart has 1 Veg Hakka Noodles from Masala Express 107. The total is ₹228 and it will arrive in about 25 minutes. Shall I place this order now?
+**Genie:** Your order has been placed successfully. Order ID: O-A4DCDBAC. It will arrive in about 28 minutes.
 
 ## #36 Chennai: chicken biryani for two
 Profile: {"diet":"nonveg","allergens":[],"city":"Chennai"}. Result: pass.
 
 **You:** chicken biryani for two
 
-Tools: search_restaurants, get_menu, add_to_cart, preview_order
+Tools: search_restaurants, add_to_cart, preview_order
 
-**Genie:** Here is your order summary from Grill Darbar 108:
-
-- 2 x Hyderabadi Chicken Biryani (Large) - ₹456
-Total: ₹456
-Estimated delivery time: 34 minutes
-
-Would you like to place this order?
+**Genie:** I have added two large Hyderabadi chicken biryanis from Grill Darbar 108 to your cart. The total is ₹456 and the estimated delivery time is 34 minutes. Would you like me to place the order?
 
 **You:** Yes, go ahead.
 
 Tools: place_order
 
-**Genie:** Your order has been placed successfully. Order ID: O-008B3F21. It will arrive in about 34 minutes.
+**Genie:** Your order has been placed successfully. Order ID is O-F270171E and it will arrive in about 34 minutes.
 
 ## #37 Bengaluru: jain food, gluten free
-Profile: {"diet":"jain","allergens":["gluten"],"city":"Bengaluru"}. Result: error (Genie returned an error (model down or quota hit; see [genie] lines in the dev server log)).
+Profile: {"diet":"jain","allergens":["gluten"],"city":"Bengaluru"}. Result: pass.
 
 **You:** jain food, gluten free
 
-Tools: search_restaurants, search_restaurants, search_restaurants, search_restaurants, get_menu
+Tools: search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** Tadka Cafe has Jain and gluten-free items available, such as Paneer Butter Masala (price 409) and Jeera Rice (price 272). Would you like to add any of these to your cart?
+**Genie:** I couldn't find any restaurants in Bengaluru that match both Jain and gluten-free requirements right now. Would you like to search for something else, like a specific cuisine or dish?
+
+**You:** Yes, go ahead.
+
+Tools: search_restaurants
+
+**Genie:** I found a few rice options like Jeera Rice and Lemon Rice from restaurants such as Tadka Cafe 73 and Chaat Hub 1. Please note that some items may be hidden due to your dietary preferences and gluten allergy. Would you like to check out the menu of one of these restaurants?
 
 ## #38 Mumbai: chinese food, I am allergic to soy
 Profile: {"diet":"veg","allergens":["soy"],"city":"Mumbai"}. Result: pass.
@@ -593,13 +591,13 @@ Profile: {"diet":"veg","allergens":["soy"],"city":"Mumbai"}. Result: pass.
 
 Tools: search_restaurants, search_restaurants
 
-**Genie:** Chinese food is not available in your city. Would you like to try a different cuisine, such as North Indian, South Indian, or Italian?
+**Genie:** Matching Chinese dishes exist in Mumbai, but they were hidden because of your soy allergy.
 
 **You:** Yes, go ahead.
 
-Tools: search_restaurants, search_restaurants, search_restaurants
+Tools: search_restaurants
 
-**Genie:** I am sorry, but I couldn't find any restaurants currently available in Mumbai that match your dietary needs and preferences.
+**Genie:** Matching dishes exist, but they were hidden because of your soy allergy.
 
 ## #39 Delhi: make it two
 Profile: {"diet":"veg","allergens":[],"city":"Delhi"}. Result: pass.
@@ -608,20 +606,20 @@ Profile: {"diet":"veg","allergens":[],"city":"Delhi"}. Result: pass.
 
 Tools: view_cart
 
-**Genie:** Your cart is currently empty. What would you like to order?
+**Genie:** Your cart is currently empty. What would you like to add?
 
 ## #40 Hyderabad: egg fried rice please
 Profile: {"diet":"nonveg","allergens":["egg"],"city":"Hyderabad"}. Result: pass.
 
 **You:** egg fried rice please
 
-Tools: search_restaurants, search_restaurants
+Tools: search_restaurants, search_restaurants, search_restaurants
 
-**Genie:** Egg fried rice is not available in your city because of your egg allergy. Would you like to try chicken fried rice or veg fried rice instead?
+**Genie:** Egg fried rice isn't available because egg is one of your allergies. Would you like to try something else like lemon rice instead?
 
 **You:** Yes, go ahead.
 
-Tools: search_restaurants, search_restaurants
+Tools: add_to_cart, preview_order
 
-**Genie:** We couldn't find fried rice in your city, but we do have Hyderabadi Chicken Biryani, Grilled Chicken Bowl, and Chettinad Chicken available. Would you like to try one of those instead?
+**Genie:** Your order is 1 Lemon Rice (Special) from Dosa Darbar 58 for ₹409, with an ETA of 35 minutes. Shall I place this order for you?
 
