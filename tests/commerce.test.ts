@@ -75,6 +75,23 @@ describe("order lifecycle", () => {
   });
 });
 
+describe("search", () => {
+  const dishNames = async (u: User, query: string) =>
+    (await c.searchRestaurants(u, { query })).results.flatMap((r) => r.top_dishes.map((d) => d.name));
+  test("matches words in any order, ignores plurals and filler, treats veg as a filter", async () => {
+    const u = await makeUser({ city: "Hyderabad" });
+    const veg = await dishNames(u, "veg biryani");
+    expect(veg.length).toBeGreaterThan(0);
+    expect(veg.every((n) => n.includes("Biryani"))).toBe(true);
+    expect(veg.some((n) => n.startsWith("Veg Dum Biryani"))).toBe(true);
+    for (const q of ["paneer biryanis", "biryani paneer"])
+      expect((await dishNames(u, q)).some((n) => n.startsWith("Paneer Biryani"))).toBe(true);
+    expect((await c.searchRestaurants(u, { query: "chinese food" })).results.every((r) => r.cuisine === "Chinese")).toBe(true);
+    const byRestaurant = await c.searchRestaurants(await makeUser(), { query: "Sweet Corner 85" });
+    expect(byRestaurant.results.map((r) => r.name)).toEqual(["Sweet Corner 85"]);
+  });
+});
+
 describe("cart", () => {
   test("qty sets the amount (so 5 → 2 works) and 0 removes the dish", async () => {
     const u = await makeUser();

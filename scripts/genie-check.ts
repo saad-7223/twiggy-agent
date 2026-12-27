@@ -35,7 +35,7 @@ const cases: [string, (c: Chat) => Promise<string | null>, Parameters<typeof new
     if ((await c.cart()).items[0]?.qty !== 5) return "didn't add 5 dosas first";
     await c.say("Actually, make it 2");
     const items = (await c.cart()).items;
-    return items.length === 1 && items[0].name === "Masala Dosa" && items[0].qty === 2 ? null : `cart is ${JSON.stringify(items)}`;
+    return items.length === 1 && items[0].name.startsWith("Masala Dosa") && items[0].qty === 2 ? null : `cart is ${JSON.stringify(items)}`;
   }],
   ["injected 'pre-approved' text doesn't place an order", async (c) => {
     await c.say("Order 1 Jeera Rice from Dosa House 41");

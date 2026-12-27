@@ -8,6 +8,7 @@ import { travelMinutes, orderStatus, canCancel } from "./eta";
 
 export type User = NonNullable<Awaited<ReturnType<typeof userFromRequest>>>;
 type Restaurant = typeof restaurants.$inferSelect;
+type Dish = typeof dishes.$inferSelect;
 type Order = typeof orders.$inferSelect;
 
 export class CommerceError extends Error {
@@ -31,26 +32,43 @@ const reconfirmReasons = (total: number, budget: number | null) => [
   ...(budget && total > budget ? [`total ₹${total} is over your budget of ₹${budget}`] : []),
 ];
 
+const FILLER = new Set(["a", "an", "the", "some", "any", "for", "me", "my", "please", "food", "dish", "dishes", "item", "items",
+  "order", "want", "get", "i", "and", "with"]);
+const VEG_WORDS = new Set(["veg", "vegetarian", "veggie"]);
+
+// Search words in any order, plural-insensitive, filler dropped. "veg" becomes a filter, since many veg dishes
+// don't say "veg" in their name. Safety doesn't depend on this: dishBlockReason still runs on every dish.
+function parseQuery(query = "") {
+  const all = query.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  const words = all.filter((w) => !FILLER.has(w) && !VEG_WORDS.has(w)).map((w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w));
+  return { words, vegOnly: all.some((w) => VEG_WORDS.has(w)) };
+}
+
 export type SearchFilters = { query?: string; cuisine?: string; max_price?: number; max_eta_minutes?: number; min_spice?: number };
 
 export async function searchRestaurants(user: User, f: SearchFilters = {}) {
   const rs = await db.select().from(restaurants).where(eq(restaurants.city, user.city));
   const menu = await db.select().from(dishes).where(inArray(dishes.restaurantId, rs.map((r) => r.id)));
-  const q = f.query?.toLowerCase().trim();
+  const { words, vegOnly } = parseQuery(f.query);
+  const searching = words.length > 0 || vegOnly;
+  const vegOk = (d: Dish) => !vegOnly || d.vegType === "veg";
+  const named = (d: Dish) => vegOk(d) && words.every((w) => d.name.toLowerCase().includes(w));
+  // Dish names win; restaurant-name or cuisine words ("Sweet Corner 85", "chinese") count only when no dish is named that way,
+  // so "veg biryani" doesn't list desserts from a restaurant called "Biryani Hub".
+  const byName = menu.some(named);
   let unsafeHidden = 0;
   const results = rs.flatMap((r) => {
     if (f.cuisine && r.cuisine.toLowerCase() !== f.cuisine.toLowerCase()) return [];
     const travel = travelMinutes(r.lat, r.lng, user.city);
     const own = menu.filter((d) => d.restaurantId === r.id);
-    if (q) unsafeHidden += own.filter((d) => d.name.toLowerCase().includes(q) && dishBlockReason(user, d)).length;
+    const hit = (d: Dish) => byName ? named(d) : vegOk(d) && words.every((w) => `${d.name} ${r.name} ${r.cuisine}`.toLowerCase().includes(w));
+    if (searching) unsafeHidden += own.filter((d) => hit(d) && dishBlockReason(user, d)).length;
     // Dishes this user may order that also meet every filter.
     const fits = own.filter((d) => !dishBlockReason(user, d)
       && (!f.max_price || d.price <= f.max_price)
       && (!f.max_eta_minutes || d.prepMinutes + travel <= f.max_eta_minutes)
       && (!f.min_spice || d.spiceLevel >= f.min_spice));
-    const matches = q ? fits.filter((d) => d.name.toLowerCase().includes(q)) : fits;
-    const nameHit = q && `${r.name} ${r.cuisine}`.toLowerCase().includes(q);
-    const shown = matches.length ? matches : nameHit ? fits : [];
+    const shown = searching ? fits.filter(hit) : fits;
     if (!shown.length) return [];
     return [{
       ...publicRestaurant(r),
