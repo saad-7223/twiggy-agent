@@ -185,6 +185,11 @@ export async function placeOrder(user: User, confirmationId: string, reconfirmed
   if (!c) fail("confirmation_id not found; call preview_order first", 404);
   if (c.usedAt) fail("this confirmation_id was already used; call preview_order again", 409);
   if (c.expiresAt < new Date()) fail("this confirmation_id has expired; call preview_order again", 410);
+  // The cart can change after the preview (the page's −/+ buttons, or another add_to_cart): order only what the user saw.
+  // Checked before anything that reads the old summary's total, so the user is never asked about a stale amount.
+  const now = (await cartRows(user)).map((x) => `${x.dishId}x${x.qty}`).join();
+  const seen = (c.items as { dish_id: string; qty: number }[]).map((i) => `${i.dish_id}x${i.qty}`).join();
+  if (now !== seen) fail("the user changed the cart after the preview (e.g. with the page's -/+ buttons); do not change it back: call preview_order and show the new summary", 409);
   const reasons = reconfirmReasons(c.total, user.budget);
   if (reasons.length && !reconfirmed)
     fail(`needs a second confirmation (${reasons.join("; ")}). Ask the user again, then call place_order with reconfirmed: true`, 428);

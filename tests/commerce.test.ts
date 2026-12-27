@@ -100,6 +100,20 @@ describe("cart", () => {
     expect(cart.items.map((i) => [i.dish_id, i.qty])).toEqual([["D0001", 2]]);
     expect((await c.addToCart(u, "D0001", 0)).items).toEqual([]);
   });
+  test("order is refused if the cart changed after the preview", async () => {
+    const u = await makeUser();
+    await c.addToCart(u, "D0001", 5);
+    const p = await c.previewOrder(u);
+    await c.addToCart(u, "D0001", 2); // e.g. the page's − button
+    await rejects(c.placeOrder(u, p.confirmation_id), 409);
+  });
+  test("a changed cart is reported before the old summary's second-confirmation check", async () => {
+    const u = await makeUser({ budget: 100 }); // the old summary would need a second yes
+    await c.addToCart(u, "D0001", 5);
+    const p = await c.previewOrder(u);
+    await c.addToCart(u, "D0001", 2);
+    await rejects(c.placeOrder(u, p.confirmation_id), 409); // "cart changed", not 428 with the stale total
+  });
   test("preview refuses a cart from another city after the user's city changes", async () => {
     const u = await makeUser(); // Bengaluru, like D0001
     await c.addToCart(u, "D0001");

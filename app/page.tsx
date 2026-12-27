@@ -113,6 +113,17 @@ async function loadCart(token: string): Promise<Cart | null> {
 function Genie({ token }: { token: string }) {
   const [cart, setCart] = useState<Cart | null>(null);
   const [input, setInput] = useState("");
+  const [cartBusy, setCartBusy] = useState(false);
+  const [cartError, setCartError] = useState("");
+  async function setQty(dishId: string, qty: number) {
+    setCartBusy(true); setCartError("");
+    const res = await fetch("/api/cart", { method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" },
+      body: JSON.stringify({ dish_id: dishId, qty }) });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) setCart(data); else setCartError(data.error ?? "Couldn't update the cart");
+    setCartBusy(false);
+  }
   const refreshCart = useCallback(() => { loadCart(token).then((c) => c && setCart(c)); }, [token]);
   useEffect(() => { loadCart(token).then((c) => c && setCart(c)); }, [token]);
 
@@ -159,10 +170,19 @@ function Genie({ token }: { token: string }) {
         {!cart?.items.length ? <p className="text-sm text-zinc-500">Empty</p> : <>
           <p className="mb-2 text-sm text-zinc-500">{cart.restaurant?.name}</p>
           <ul className="space-y-1 text-sm">{cart.items.map((i) =>
-            <li key={i.dish_id} className="flex justify-between gap-2"><span>{i.qty} × {i.name}</span><span>₹{i.line_total}</span></li>)}</ul>
+            <li key={i.dish_id} className="flex items-center gap-2">
+              <span className="flex-1">{i.name}</span>
+              <button type="button" aria-label={`One less ${i.name}`} disabled={cartBusy}
+                onClick={() => setQty(i.dish_id, i.qty - 1)} className="h-6 w-6 rounded border border-zinc-400 disabled:opacity-50">−</button>
+              <span className="w-5 text-center">{i.qty}</span>
+              <button type="button" aria-label={`One more ${i.name}`} disabled={cartBusy || i.qty >= 50}
+                onClick={() => setQty(i.dish_id, i.qty + 1)} className="h-6 w-6 rounded border border-zinc-400 disabled:opacity-50">+</button>
+              <span className="w-14 text-right">₹{i.line_total}</span>
+            </li>)}</ul>
           <p className="mt-2 flex justify-between border-t border-zinc-200 pt-2 font-semibold dark:border-zinc-800">
             <span>Total</span><span>₹{cart.total}</span></p>
           {cart.eta_minutes !== null && <p className="text-sm text-zinc-500">~{cart.eta_minutes} min</p>}
+          {cartError && <p role="alert" className="text-sm text-red-600">{cartError}</p>}
         </>}
       </aside>
     </div>
