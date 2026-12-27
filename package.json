@@ -11,6 +11,7 @@
     "db:seed": "tsx lib/db/seed.ts",
     "mcp:check": "tsx scripts/mcp-check.ts",
     "genie:check": "tsx scripts/genie-check.ts",
+    "eval": "tsx scripts/eval.ts",
     "test": "vitest run"
   },
   "dependencies": {

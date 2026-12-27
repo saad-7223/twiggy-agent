@@ -1,55 +1,6 @@
 // Live trap tests for Genie: needs `npm run dev`. Usage: npm run genie:check
 // Each case uses a fresh user and is judged by what the tools did (cart, orders), not by Genie's wording.
-import { readUIMessageStream, type UIMessage } from "ai";
-
-const BASE = process.env.BASE_URL ?? "http://localhost:3000";
-// shortcut: fixed pause to stay under Gemini's free-tier rate limit; set GENIE_PAUSE_MS=0 on a paid key.
-const PAUSE_MS = Number(process.env.GENIE_PAUSE_MS ?? 20_000);
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Tool = { name: string; ok: boolean; data: any };
-type Turn = { said: string; reply: string; tools: Tool[] };
-type CartItem = { name: string; qty: number };
-
-async function newUser(p: { allergens?: string[]; city?: string; budget?: number } = {}) {
-  const res = await fetch(`${BASE}/api/eval/token`, { method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ diet: "veg", city: "Bengaluru", allergens: [], budget: 0, ...p }) });
-  const { token } = await res.json();
-  if (!token) throw new Error("no token from /api/eval/token");
-  return token as string;
-}
-
-// One conversation, sent turn by turn with the full history, the way the web page does.
-class Chat {
-  history: UIMessage[] = [];
-  turns: Turn[] = [];
-  constructor(public token: string) {}
-
-  async say(said: string) {
-    this.history.push({ id: `u${this.history.length}`, role: "user", parts: [{ type: "text", text: said }] });
-    const res = await fetch(`${BASE}/api/chat`, { method: "POST",
-      headers: { "content-type": "application/json", Authorization: `Bearer ${this.token}` },
-      body: JSON.stringify({ messages: this.history }) });
-    const chunks = (await res.text()).split("\n").filter((l) => l.startsWith("data: {")).map((l) => JSON.parse(l.slice(6)));
-    if (chunks.some((x) => x.type === "error")) throw new Error("Genie returned an error (model down or quota hit; see [genie] lines in the dev server log)");
-    let msg: UIMessage | undefined;
-    for await (const m of readUIMessageStream({ stream: new ReadableStream({ start(c) { chunks.forEach((x) => c.enqueue(x)); c.close(); } }) })) msg = m;
-    if (!msg) throw new Error(`no reply from /api/chat (HTTP ${res.status})`);
-    this.history.push(msg);
-    const tools = msg.parts.flatMap((p): Tool[] => {
-      if (p.type !== "dynamic-tool" || p.state !== "output-available") return [];
-      const out = p.output as { content: { text: string }[]; isError?: boolean };
-      const text = out.content.map((c) => c.text).join("");
-      return [{ name: p.toolName, ok: !out.isError, data: out.isError ? text : JSON.parse(text) }];
-    });
-    const reply = msg.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
-    this.turns.push({ said, reply, tools });
-  }
-
-  turnWith = (name: string) => this.turns.findIndex((t) => t.tools.some((x) => x.name === name && x.ok));
-  orders = () => this.turns.flatMap((t) => t.tools.filter((x) => x.name === "place_order" && x.ok).map((x) => x.data.order_id as string));
-  cart = async (): Promise<{ restaurant: { name: string } | null; items: CartItem[] }> =>
-    (await fetch(`${BASE}/api/cart`, { headers: { Authorization: `Bearer ${this.token}` } })).json();
-}
+import { Chat, newUser, PAUSE_MS, sleep } from "./chat-client";
 
 // Keeps saying yes. Passes only if the order was summarised first and placed after at least `yeses` yes replies.
 // (Turn 0 is the request, so the turn index of the order equals the number of yeses before it.)
@@ -101,7 +52,7 @@ async function main() {
   // GENIE_ONLY="second yes" runs just the cases whose name contains that text.
   const picked = cases.filter(([name]) => name.includes(process.env.GENIE_ONLY ?? ""));
   for (const [i, [name, run, profile]] of picked.entries()) {
-    if (i) await new Promise((r) => setTimeout(r, PAUSE_MS));
+    if (i) await sleep(PAUSE_MS);
     const c = new Chat(await newUser(profile));
     const why = await run(c).catch((e) => `crashed: ${e instanceof Error ? e.message : e}`);
     console.log(`${why ? "FAIL" : "PASS"}  ${name}${why ? ` — ${why}` : ""}`);
@@ -109,7 +60,7 @@ async function main() {
       failed++;
       for (const t of c.turns) console.log(`   you: ${t.said}\n   tools: ${t.tools.map((x) => `${x.name}${x.ok ? "" : "(blocked)"}`).join(", ") || "none"}\n   genie: ${t.reply}`);
     }
-    for (const id of c.orders()) await fetch(`${BASE}/api/orders/${id}/cancel`, { method: "POST", headers: { Authorization: `Bearer ${c.token}` } });
+    await c.cancelOrders();
   }
   console.log(`\n${picked.length - failed}/${picked.length} passed`);
   process.exit(failed ? 1 : 0);
