@@ -44,3 +44,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design notes for the Impeccable plugin (kept local)
+PRODUCT.md
