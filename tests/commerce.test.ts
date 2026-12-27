@@ -100,6 +100,11 @@ describe("cart", () => {
     expect(cart.items.map((i) => [i.dish_id, i.qty])).toEqual([["D0001", 2]]);
     expect((await c.addToCart(u, "D0001", 0)).items).toEqual([]);
   });
+  test("preview refuses a cart from another city after the user's city changes", async () => {
+    const u = await makeUser(); // Bengaluru, like D0001
+    await c.addToCart(u, "D0001");
+    await rejects(c.previewOrder({ ...u, city: "Mumbai" }), 409);
+  });
 });
 
 describe("user isolation", () => {

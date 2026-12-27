@@ -104,6 +104,7 @@ async function cartRows(user: User) {
     dishId: dishes.id, name: dishes.name, price: dishes.price, qty: cartItems.qty, prepMinutes: dishes.prepMinutes,
     vegType: dishes.vegType, jainFriendly: dishes.jainFriendly, allergens: dishes.allergens,
     restaurantId: restaurants.id, restaurantName: restaurants.name, isOpen: restaurants.isOpen, lat: restaurants.lat, lng: restaurants.lng,
+    city: restaurants.city,
   }).from(cartItems)
     .innerJoin(dishes, eq(cartItems.dishId, dishes.id))
     .innerJoin(restaurants, eq(dishes.restaurantId, restaurants.id))
@@ -157,6 +158,9 @@ export async function previewOrder(user: User) {
   if (!rows.length) fail("your cart is empty");
   const r = rows[0];
   if (!r.isOpen) fail(`${r.restaurantName} is closed and not taking orders`, 409);
+  // City may have changed since the dishes were added (PATCH /api/me), so check delivery again here.
+  if (r.city !== user.city)
+    fail(`${r.restaurantName} is in ${r.city} and does not deliver to ${user.city}. Start a new cart with add_to_cart and replace_cart: true`, 409);
   for (const c of rows) {
     const blocked = dishBlockReason(user, c); // profile may have changed since the dish was added
     if (blocked) fail(`${c.name} can't be ordered: ${blocked}. Start a new cart with add_to_cart and replace_cart: true`, 422);
